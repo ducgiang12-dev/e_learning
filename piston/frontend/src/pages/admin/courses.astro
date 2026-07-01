@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdminLayout from '../../layouts/AdminLayout.tsx';
+import CourseList from '../../components/admin/CourseList.tsx';
+---
+
+<BaseLayout>
+  <AdminLayout currentPath="/admin/courses" client:load>
+    <CourseList client:visible />
+  </AdminLayout>
+</BaseLayout>

@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import AdminLayout from '../../../layouts/AdminLayout.tsx';
+import SubmissionDetail from '../../../components/admin/SubmissionDetail.tsx';
+
+const { id } = Astro.params;
+---
+
+<BaseLayout>
+  <AdminLayout currentPath="/admin/submissions" client:load>
+    <SubmissionDetail submissionId={id} client:visible />
+  </AdminLayout>
+</BaseLayout>
+
+
+
+
+
+
+
+
+
+
+
+
+

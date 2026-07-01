@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import Header from '../../../../components/Header.tsx';
+import Footer from '../../../../components/Footer.tsx';
+import LessonPlayer from '../../../../components/user/LessonPlayer.tsx';
+---
+
+<BaseLayout>
+  <Header client:load />
+  <main class="min-h-screen bg-gray-50 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <LessonPlayer client:visible />
+    </div>
+  </main>
+  <Footer client:load />
+</BaseLayout>
+

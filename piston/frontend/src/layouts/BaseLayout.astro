@@ -1,0 +1,31 @@
+---
+import '../styles/globals.css';
+import '../styles/toast.css';
+---
+
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="description" content="Nền Tảng Lập Trình Thông Minh - Học lập trình hiệu quả" />
+    <title>Nền Tảng Lập Trình Thông Minh</title>
+  </head>
+  <body>
+    <slot />
+    <style is:global>
+      /* Hide Astro dev toolbar */
+      astro-dev-toolbar,
+      astro-dev-overlay {
+        display: none !important;
+      }
+    </style>
+  </body>
+</html>
+
+<style is:global>
+  html {
+    font-family: system-ui, sans-serif;
+  }
+</style>

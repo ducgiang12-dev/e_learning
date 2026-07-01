@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdminLayout from '../../layouts/AdminLayout.tsx';
+import SubmissionList from '../../components/admin/SubmissionList.tsx';
+---
+
+<BaseLayout>
+  <AdminLayout currentPath="/admin/submissions" client:load>
+    <SubmissionList client:visible />
+  </AdminLayout>
+</BaseLayout>
+
+
+
+
+
+
+
+
+
+
+
+
+

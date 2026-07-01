@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import AdminLayout from '../../../layouts/AdminLayout.tsx';
+import TestCaseForm from '../../../components/admin/TestCaseForm.tsx';
+---
+
+<BaseLayout>
+  <AdminLayout currentPath="/admin/testcases" client:load>
+    <TestCaseForm client:visible />
+  </AdminLayout>
+</BaseLayout>
+
+
+
+
+
+
+
+
+
+
+
+
+

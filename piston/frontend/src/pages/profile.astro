@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.tsx';
+import Footer from '../components/Footer.tsx';
+import UserProfile from '../components/user/UserProfile.tsx';
+---
+
+<BaseLayout>
+  <Header client:load />
+  <main class="min-h-[calc(100vh-200px)] bg-gradient-to-br from-gray-50 to-gray-100 py-8">
+    <UserProfile client:load />
+  </main>
+  <Footer client:load />
+</BaseLayout>

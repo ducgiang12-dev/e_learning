@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import AdminLayout from '../../../layouts/AdminLayout.tsx';
+import CourseForm from '../../../components/admin/CourseForm.tsx';
+---
+
+<BaseLayout>
+  <AdminLayout currentPath="/admin/courses" client:load>
+    <CourseForm client:visible />
+  </AdminLayout>
+</BaseLayout>
+
+
+
+
+
+
+
+
+
+
+
+
+

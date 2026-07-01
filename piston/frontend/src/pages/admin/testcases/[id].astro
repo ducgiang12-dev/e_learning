@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import AdminLayout from '../../../layouts/AdminLayout.tsx';
+import TestCaseForm from '../../../components/admin/TestCaseForm.tsx';
+
+const { id } = Astro.params;
+---
+
+<BaseLayout>
+  <AdminLayout currentPath="/admin/testcases" client:load>
+    <TestCaseForm testCaseId={id} client:visible />
+  </AdminLayout>
+</BaseLayout>
+
+
+
+
+
+
+
+
+
+
+
+
+

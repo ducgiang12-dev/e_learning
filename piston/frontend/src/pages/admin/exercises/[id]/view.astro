@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import AdminLayout from '../../../../layouts/AdminLayout.tsx';
+import ExerciseDetail from '../../../../components/admin/ExerciseDetail.tsx';
+
+const { id } = Astro.params;
+---
+
+<BaseLayout>
+  <AdminLayout currentPath="/admin/exercises" client:load>
+    <ExerciseDetail client:visible />
+  </AdminLayout>
+</BaseLayout>
+
+
+
+
+
+
+
+
+
+

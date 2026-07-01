@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdminLayout from '../../layouts/AdminLayout.tsx';
+import DashboardStats from '../../components/admin/DashboardStats.tsx';
+import DashboardCharts from '../../components/admin/DashboardCharts.tsx';
+---
+
+<BaseLayout>
+  <AdminLayout currentPath="/admin/dashboard" client:load>
+    <!-- Stats Cards -->
+    <DashboardStats client:visible />
+
+    <!-- Quick Actions -->
+    <div class="mb-6 md:mb-8">
+      <h2 class="text-xl md:text-2xl font-bold text-gray-900 mb-4">Thao tác nhanh</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+        <a href="/admin/courses/new" class="bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl p-4 md:p-6 text-white hover:shadow-xl transition-all duration-300 hover:scale-105">
+          <div class="flex items-center justify-center w-12 h-12 md:w-16 md:h-16 bg-white/20 rounded-lg mb-3 md:mb-4">
+            <svg class="w-6 h-6 md:w-10 md:h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+            </svg>
+          </div>
+          <h3 class="text-lg md:text-xl font-bold mb-1 md:mb-2">Thêm khóa học mới</h3>
+          <p class="text-blue-100 text-xs md:text-sm">Thêm khóa học lập trình vào hệ thống</p>
+        </a>
+
+        <a href="/admin/exercises" class="bg-gradient-to-br from-green-500 to-green-600 rounded-xl p-4 md:p-6 text-white hover:shadow-xl transition-all duration-300 hover:scale-105">
+          <div class="flex items-center justify-center w-12 h-12 md:w-16 md:h-16 bg-white/20 rounded-lg mb-3 md:mb-4">
+            <svg class="w-6 h-6 md:w-10 md:h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+            </svg>
+          </div>
+          <h3 class="text-lg md:text-xl font-bold mb-1 md:mb-2">Thêm bài tập mới</h3>
+          <p class="text-green-100 text-xs md:text-sm">Thêm bài tập lập trình vào hệ thống</p>
+        </a>
+
+        <a href="/admin/courses" class="bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl p-4 md:p-6 text-white hover:shadow-xl transition-all duration-300 hover:scale-105 sm:col-span-2 lg:col-span-1">
+          <div class="flex items-center justify-center w-12 h-12 md:w-16 md:h-16 bg-white/20 rounded-lg mb-3 md:mb-4">
+            <svg class="w-6 h-6 md:w-10 md:h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+            </svg>
+          </div>
+          <h3 class="text-lg md:text-xl font-bold mb-1 md:mb-2">Quản lý khóa học</h3>
+          <p class="text-purple-100 text-xs md:text-sm">Xem và quản lý các khóa học</p>
+        </a>
+      </div>
+    </div>
+
+    <!-- Charts Section -->
+    <DashboardCharts client:visible />
+  </AdminLayout>
+</BaseLayout>

@@ -1,0 +1,369 @@
+SMART LEARN PLATFORM - FULL API REFERENCE (v2.0)
+==================================================
+Base URL: https://smartlearnvn.site/api
+Date: 2026-01-07
+Format: JSON
+
+[COMMON HEADERS]
+Content-Type: application/json
+Authorization: Bearer <your_jwt_token> (Required for most endpoints)
+
+--------------------------------------------------------------------------------
+1. AUTHENTICATION MODULE (Public)
+--------------------------------------------------------------------------------
+
+[POST] /auth/register
+Description: Register a new user account.
+Body (JSON):
+{
+  "username": "nguyenvana",    // Required, min 3 chars, max 50
+  "email": "a@gmail.com",      // Required, valid email
+  "password": "password123",   // Required, min 6 chars
+  "full_name": "Nguyen Van A"  // Optional
+}
+Response (201 Created):
+{
+  "success": true,
+  "data": {
+    "user": { <User Object> },
+    "token": "eyJhbGci..."
+  }
+}
+
+[POST] /auth/login
+Description: Login to the system.
+Body (JSON):
+{
+  "email": "a@gmail.com",      // Required
+  "password": "password123"    // Required
+}
+Response (200 OK):
+{
+  "success": true,
+  "data": {
+    "user": { <User Object> },
+    "token": "eyJhbGci..."
+  }
+}
+
+--------------------------------------------------------------------------------
+2. USER MODULE (Role: 'user' | 'admin')
+--------------------------------------------------------------------------------
+
+[GET] /users/me
+Header: Authorization: Bearer <token>
+Description: Get current logged-in user profile.
+Response (200 OK):
+{
+  "success": true,
+  "data": { <User Object> }
+}
+
+[PUT] /users/me
+Header: Authorization: Bearer <token>
+Description: Update user profile.
+Body (JSON):
+{
+  "full_name": "New Name",
+  "bio": "My bio...",
+  "phone_number": "098...",
+  "programming_level": "intermediate", // Enum: 'beginner', 'intermediate', 'advanced'
+  "date_of_birth": "1999-01-01",
+  "favorite_language": "Kotlin",
+  "avatar_url": "/images/avatars/file.png"
+}
+Response:
+{
+  "success": true,
+  "data": { <User Object> }
+}
+
+[PUT] /users/change-password
+Header: Authorization: Bearer <token>
+Body: { "currentPassword": "...", "newPassword": "..." }
+
+--------------------------------------------------------------------------------
+3. COURSES & LEARNING MODULE
+--------------------------------------------------------------------------------
+
+[GET] /courses
+Description: List all active courses (Public).
+Query Params:
+  ?page=1&limit=10
+  ?search=Kotlin
+  ?difficulty_level=basic  // basic, intermediate, advanced
+  ?programming_language=Java
+Response:
+{
+  "success": true,
+  "data": [ { <Course Object> }, ... ],
+  "pagination": { "page": 1, "limit": 10, "total": 50, "totalPages": 5 }
+}
+
+[GET] /courses/:id
+Description: Get course details.
+Header: Authorization (Optional - to check enrollment status)
+Response:
+{
+  "success": true,
+  "data": {
+    ...<Course Object>,
+    "isEnrolled": true,      // boolean
+    "enrollmentStatus": "active", // active, completed, dropped
+    "progress": 45,          // 0-100%
+    "lessons": [
+      {
+         "lesson_id": "...",
+         "title": "...",
+         "is_preview": true,
+         "video_duration": 120,
+         "order_index": 1
+      }
+    ]
+  }
+}
+
+[POST] /courses/:id/enroll
+Header: Authorization: Bearer <token>
+Description: Enroll in a course.
+Response:
+{
+  "success": true,
+  "data": { <Enrollment Object> }
+}
+
+[GET] /courses/:courseId/lessons
+Description: List course lessons.
+Response: { "success": true, "data": [ { <Lesson Object> } ] }
+
+[GET] /courses/:courseId/lessons/:lessonId
+Header: Authorization: Bearer <token> (Required if !is_preview)
+Description: Get full lesson content including video URL.
+Response:
+{
+  "success": true,
+  "data": {
+    ...<Lesson Object>,
+    "is_watched": true,
+    "previous_lesson_id": "...",
+    "next_lesson_id": "..."
+  }
+}
+
+[PUT] /lessons/:lessonId/progress
+Header: Authorization: Bearer <token>
+Body: { "watch_time_seconds": 60, "completed": true }
+Response: { "success": true, "data": { <LessonProgress Object> } }
+
+[GET] /courses/me/enrollments
+Header: Authorization: Bearer <token>
+Description: List my enrolled courses.
+Response:
+{
+  "success": true,
+  "data": [
+    {
+       "enrollment": { <Enrollment Object> },
+       "course": { <Course Object> }
+    }
+  ]
+}
+
+--------------------------------------------------------------------------------
+4. EXERCISE & SUBMISSION MODULE
+--------------------------------------------------------------------------------
+
+[GET] /lessons/:lessonId/exercises
+Description: Get exercises for a specific lesson.
+Response:
+{
+  "success": true,
+  "data": [
+    {
+      ...<Exercise Object>,
+      "is_solved": true,     // User specific status
+      "best_score": 100
+    }
+  ]
+}
+
+[POST] /submissions
+Header: Authorization: Bearer <token>
+Description: Submit code for grading.
+Body:
+{
+  "exercise_id": "uuid...",
+  "source_code": "fun main() { ... }",
+  "language_id": 78   // 78=Kotlin, 71=Python, 62=Java
+}
+Response:
+{
+  "success": true,
+  "data": {
+    ...<Submission Object>,
+    "execution_result": {
+       "stdout": "Hello",
+       "stderr": "",
+       "compile_output": ""
+    }
+  }
+}
+
+--------------------------------------------------------------------------------
+5. UTILITY MODULES
+--------------------------------------------------------------------------------
+
+[POST] /upload/image
+Header: Authorization: Bearer <token> (Admin)
+Content-Type: multipart/form-data
+Body: image=(Binary), type=(optional: 'avatars'|'courses')
+Response: { "success": true, "data": { "path": "/images/...", "fullUrl": "..." } }
+
+[GET] /youtube/video-info
+Header: Authorization: Bearer <token> (Admin)
+Query: ?url=https://youtu.be/...
+Response: { "success": true, "data": { "title": "...", "duration": 120, "thumbnail": "..." } }
+
+[POST] /ai/chat
+Header: Authorization: Bearer <token>
+Body: { "messages": [ {"role": "user", "content": "..."} ] }
+
+--------------------------------------------------------------------------------
+6. DATABASE SCHEMA REFERENCE (Full Fields)
+--------------------------------------------------------------------------------
+
+[USER TABLE] (users)
+- user_id: UUID (PK)
+- username: VARCHAR
+- email: VARCHAR (Unique)
+- password_hash: VARCHAR
+- role: ENUM ('admin', 'user')
+- full_name: VARCHAR (Nullable)
+- user_code: VARCHAR (Nullable)
+- phone_number: VARCHAR (Nullable)
+- programming_level: ENUM ('beginner', 'intermediate', 'advanced') (Nullable)
+- date_of_birth: TIMESTAMP (Nullable)
+- favorite_language: VARCHAR (Nullable)
+- avatar_url: VARCHAR (Nullable)
+- bio: TEXT (Nullable)
+- is_active: BOOLEAN (Default: true)
+- created_at: TIMESTAMP
+- updated_at: TIMESTAMP
+- last_login: TIMESTAMP (Nullable)
+
+[COURSE TABLE] (courses)
+- course_id: UUID (PK)
+- course_name: VARCHAR
+- description: TEXT (Nullable)
+- programming_language: VARCHAR
+- difficulty_level: ENUM ('basic', 'intermediate', 'advanced')
+- duration: INTEGER (Nullable)
+- max_students: INTEGER (Nullable)
+- prerequisites: TEXT (Nullable)
+- learning_outcomes: TEXT (Nullable)
+- thumbnail_url: VARCHAR (Nullable)
+- creator_id: UUID (FK -> users)
+- is_active: BOOLEAN (Default: true)
+- created_at: TIMESTAMP
+- updated_at: TIMESTAMP
+
+[LESSON TABLE] (course_lessons)
+- lesson_id: UUID (PK)
+- course_id: UUID (FK -> courses)
+- title: VARCHAR
+- description: TEXT (Nullable)
+- video_url: VARCHAR
+- video_provider: ENUM ('youtube', 'local')
+- video_duration: INTEGER (Seconds)
+- thumbnail_url: VARCHAR (Nullable)
+- order_index: INTEGER
+- is_preview: BOOLEAN (Default: false)
+- creator_id: UUID (FK -> users)
+- is_active: BOOLEAN (Default: true)
+- created_at: TIMESTAMP
+- updated_at: TIMESTAMP
+
+[EXERCISE TABLE] (code_exercises)
+- exercise_id: UUID (PK)
+- lesson_id: UUID (FK -> course_lessons, Nullable)
+- course_id: UUID (FK -> courses)
+- title: VARCHAR
+- topic: VARCHAR (Nullable)
+- problem_description: TEXT
+- sample_code: TEXT (Nullable)
+- sample_input: TEXT (Nullable)
+- sample_output: TEXT (Nullable)
+- expected_output: TEXT (Nullable)
+- difficulty: INTEGER (Nullable)
+- max_score: DECIMAL (Default: 10.0)
+- max_attempts: INTEGER (Default: 5)
+- time_limit_minutes: INTEGER (Nullable)
+- due_date: TIMESTAMP (Nullable)
+- order_index: INTEGER
+- creator_id: UUID (FK -> users)
+- is_active: BOOLEAN (Default: true)
+- created_at: TIMESTAMP
+- updated_at: TIMESTAMP
+
+[TEST CASE TABLE] (test_cases)
+- test_case_id: UUID (PK)
+- exercise_id: UUID (FK -> code_exercises)
+- input_data: TEXT
+- expected_output: TEXT
+- is_hidden: BOOLEAN
+- points: INTEGER
+- description: TEXT (Nullable)
+- order_index: INTEGER
+
+[SUBMISSION TABLE] (student_submissions)
+- submission_id: UUID (PK)
+- user_id: UUID (FK -> users)
+- exercise_id: UUID (FK -> code_exercises)
+- source_code: TEXT
+- programming_language: VARCHAR
+- submission_date: TIMESTAMP
+- attempt_number: INTEGER
+- score: DECIMAL (Nullable)
+- status: ENUM ('pending', 'passed', 'failed', 'error')
+- execution_time_ms: INTEGER (Nullable)
+- memory_usage_mb: INTEGER (Nullable)
+- passed_test_cases: INTEGER
+- total_test_cases: INTEGER
+- is_completed: BOOLEAN
+- execution_result: JSONB (Nullable)
+- error_message: TEXT (Nullable)
+
+[ENROLLMENT TABLE] (course_enrollments)
+- enrollment_id: UUID (PK)
+- user_id: UUID (FK -> users)
+- course_id: UUID (FK -> courses)
+- enrollment_date: TIMESTAMP
+- completion_date: TIMESTAMP (Nullable)
+- status: ENUM ('active', 'completed', 'dropped')
+- final_grade: DECIMAL (Nullable)
+- progress: DECIMAL (Default: 0)
+
+[LESSON PROGRESS TABLE] (user_lesson_progress)
+- progress_id: UUID (PK)
+- user_id: UUID (FK -> users)
+- lesson_id: UUID (FK -> course_lessons)
+- enrollment_id: UUID (FK -> course_enrollments)
+- watch_progress: INTEGER (Seconds or %)
+- is_completed: BOOLEAN
+- last_watched_at: TIMESTAMP
+- completed_at: TIMESTAMP (Nullable)
+
+[NOTIFICATION TABLE] (notifications)
+- notification_id: UUID (PK)
+- user_id: UUID (FK -> users)
+- type: VARCHAR
+- title: VARCHAR
+- message: TEXT
+- is_read: BOOLEAN
+- related_id: UUID (Nullable)
+- related_type: VARCHAR (Nullable)
+- created_at: TIMESTAMP
+- read_at: TIMESTAMP (Nullable)
+
+================================================================================
+END OF DOCUMENTATION

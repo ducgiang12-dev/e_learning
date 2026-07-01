@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import AdminLayout from '../../../layouts/AdminLayout.tsx';
+import UserForm from '../../../components/admin/UserForm.tsx';
+
+const { id } = Astro.params;
+---
+
+<BaseLayout>
+  <AdminLayout currentPath="/admin/users" client:load>
+    <UserForm userId={id} client:visible />
+  </AdminLayout>
+</BaseLayout>
+
+
+
+
+
+
+
+
+
+
+
+
+

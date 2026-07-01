@@ -1,0 +1,39 @@
+# Dependency directories
+**/node_modules/
+
+# Environment and secrets (CRITICAL)
+**/.env
+**/.env.local
+**/.env.development.local
+**/.env.test.local
+**/.env.production.local
+
+# Android build outputs and caches
+SmartLearnApp/.gradle/
+SmartLearnApp/build/
+SmartLearnApp/.kotlin/
+SmartLearnApp/.idea/
+SmartLearnApp/local.properties
+SmartLearnApp/captures/
+SmartLearnApp/.externalNativeBuild/
+SmartLearnApp/.cxx/
+
+# Logs and temporary files
+*.log
+SmartLearnApp/logcat.txt
+SmartLearnApp/logcat_urls.txt
+SmartLearnApp/build_output*.txt
+piston/frontend/build_log.txt
+piston/backend/*-player-script.js
+
+# Frontend/Backend build outputs
+**/dist/
+piston/frontend/.astro/
+
+# Piston data packages and execution runtimes (large binaries/archives)
+piston/data/
+piston/var/
+
+# OS metadata
+.DS_Store
+Thumbs.db
